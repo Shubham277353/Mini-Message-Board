@@ -1,0 +1,13 @@
+<html>
+    <body>
+        <ul>
+            <h1><%= title %></h1>
+            <% messages.map((message) => { %>
+                <li> <h3><%= message.user %></h3> 
+                    <p>Message: <%= message.text %> </p> 
+                    <p>Date Added: <%= message.added %></p>
+                </li>
+           <% }) %>
+        </ul>
+    </body>
+</html>
