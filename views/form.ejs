@@ -1,16 +1,19 @@
 <html>
   <body>
     <h1>Message Form</h1>
-    <Form method="post" action="/new">
+
+    <form method="POST" action="/new">
       <label>
         Author Name:
-        <input name="user" type="text" />
+        <input type="text" name="user" required />
       </label>
+
       <label>
         Message:
-        <input name="text" type="text" />
+        <input type="text" name="text" required />
       </label>
-      <button>Submit</button>
-    </Form>
+
+      <button type="submit">Submit</button>
+    </form>
   </body>
 </html>
