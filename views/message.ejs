@@ -1,11 +1,33 @@
-<html>
-    <body>
-        <h1><%= message.user %></h1>
-        <hr>
-        <div>
-            <p><%= message.text %></p>
-        </div>
-        <hr>
-        <p><%= message.added %></p>
-    </body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Message from <%= message.user %></title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <main class="container single-message">
+        <article class="message-card">
+
+            <h1><%= message.user %></h1>
+
+            <p class="message-text">
+                <%= message.text %>
+            </p>
+
+            <p class="message-date">
+                <strong>Posted:</strong>
+                <%= message.added %>
+            </p>
+
+            <a href="/" class="btn">
+                ← Back to Messages
+            </a>
+
+        </article>
+    </main>
+
+</body>
 </html>

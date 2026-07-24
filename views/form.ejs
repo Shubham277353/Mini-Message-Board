@@ -1,19 +1,40 @@
-<html>
-  <body>
-    <h1>Message Form</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Message</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Leave a Message</h1>
 
-    <form method="POST" action="/new">
-      <label>
-        Author Name:
-        <input type="text" name="user" required />
-      </label>
+    <form action="/new" method="POST" class="message-form">
+      <div class="form-group">
+        <label for="user">Author Name</label>
+        <input
+          id="user"
+          type="text"
+          name="user"
+          placeholder="Enter your name"
+          required
+        />
+      </div>
 
-      <label>
-        Message:
-        <input type="text" name="text" required />
-      </label>
+      <div class="form-group">
+        <label for="text">Message</label>
+        <textarea
+          id="text"
+          name="text"
+          rows="5"
+          placeholder="Write your message..."
+          required
+        ></textarea>
+      </div>
 
       <button type="submit">Submit</button>
     </form>
-  </body>
+  </main>
+</body>
 </html>

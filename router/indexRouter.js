@@ -2,18 +2,21 @@ const { Router } = require("express");
 
 const indexRouter = Router();
 
+const today = new Date();
+
 const messages = [
   {
     text: "Hi there!",
     user: "Amando",
-    added: new Date(),
+    added: today.toDateString(),
   },
   {
     text: "Hello World!",
     user: "Charles",
-    added: new Date(),
+    added: today.toDateString(),
   },
 ];
+
 
 indexRouter.get("/", (req, res) => {
   res.render("index", { title: "Mini Messageboard", messages: messages });
@@ -26,7 +29,7 @@ indexRouter.get("/new", (req, res) => {
 indexRouter.post("/new", (req, res) => {
   const {user, text}= req.body;
   console.log(text, user);
-  messages.push({ text: text, user: user, added: new Date() });
+  messages.push({ text: text, user: user, added: today.toDateString()});
   res.redirect("/");
 });
 
