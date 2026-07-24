@@ -2,10 +2,11 @@
     <body>
         <ul>
             <h1><%= title %></h1>
-            <% messages.map((message) => { %>
+            <% messages.map((message,index) => { %>
                 <li> <h3><%= message.user %></h3> 
                     <p>Message: <%= message.text %> </p> 
                     <p>Date Added: <%= message.added %></p>
+                    <a href="/message/<%= index %>">Open</a>
                 </li>
            <% }) %>
         </ul>
