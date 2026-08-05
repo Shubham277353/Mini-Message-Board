@@ -12,6 +12,6 @@ app.use(express.urlencoded({ extended: true }));
 
 app.use("/", indexRouter);
 
-app.listen(3000, ()=> {
-    console.log("Server running at http://localhost:3000");
+app.listen(Number(process.env.PORT), ()=> {
+    console.log(`Server running at http://localhost:${process.env.PORT}`);
 })
