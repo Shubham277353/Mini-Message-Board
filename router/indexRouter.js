@@ -1,4 +1,5 @@
 const { Router } = require("express");
+const { body, validationResult } = require("express-validator");
 
 const indexRouter = Router();
 
@@ -17,7 +18,6 @@ const messages = [
   },
 ];
 
-
 indexRouter.get("/", (req, res) => {
   res.render("index", { title: "Mini Messageboard", messages: messages });
 });
@@ -26,16 +26,28 @@ indexRouter.get("/new", (req, res) => {
   res.render("form");
 });
 
-indexRouter.post("/new", (req, res) => {
-  const {user, text}= req.body;
+const validateUser = [
+  body("user").trim().notEmpty().withMessage("Must not be empty"),
+  body("text").trim().notEmpty().withMessage("Must not be empty"),
+];
+
+indexRouter.post("/new", validateUser, (req, res) => {
+
+  const errors = validationResult(req);
+
+  if(!errors.isEmpty()){
+    return res.status(400).json(errors.array());
+  }
+
+  const { user, text } = req.body;
   console.log(text, user);
-  messages.push({ text: text, user: user, added: today.toDateString()});
+  messages.push({ text: text, user: user, added: today.toDateString() });
   res.redirect("/");
 });
 
-indexRouter.get("/message/:id", (req, res)=> {
+indexRouter.get("/message/:id", (req, res) => {
   const message = messages[req.params.id];
-  res.render("message", {message: message}); 
-})
+  res.render("message", { message: message });
+});
 
 module.exports = { indexRouter };
