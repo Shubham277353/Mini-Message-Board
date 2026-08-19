@@ -1,4 +1,5 @@
 const { Router } = require("express");
+const usersController = require("../controller/usersController");
 const { body, validationResult } = require("express-validator");
 
 const indexRouter = Router();
@@ -18,9 +19,7 @@ const messages = [
   },
 ];
 
-indexRouter.get("/", (req, res) => {
-  res.render("index", { title: "Mini Messageboard", messages: messages });
-});
+indexRouter.get("/", usersController.getAllMessages);
 
 indexRouter.get("/new", (req, res) => {
   res.render("form");
