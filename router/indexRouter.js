@@ -1,6 +1,6 @@
 const { Router } = require("express");
 const usersController = require("../controller/usersController");
-const { body, validationResult } = require("express-validator");
+const {validateUser} = require("../validator");
 
 const indexRouter = Router();
 
@@ -25,24 +25,10 @@ indexRouter.get("/new", (req, res) => {
   res.render("form");
 });
 
-const validateUser = [
-  body("user").trim().notEmpty().withMessage("Must not be empty"),
-  body("text").trim().notEmpty().withMessage("Must not be empty"),
-];
 
-indexRouter.post("/new", validateUser, (req, res) => {
+indexRouter.post("/new", validateUser, usersController.createMessagePost);
 
-  const errors = validationResult(req);
-
-  if(!errors.isEmpty()){
-    return res.status(400).json(errors.array());
-  }
-
-  const { user, text } = req.body;
-  console.log(text, user);
-  messages.push({ text: text, user: user, added: today.toDateString() });
-  res.redirect("/");
-});
+indexRouter.get("/message/:id", usersController.showMessageGet);
 
 indexRouter.get("/message/:id", (req, res) => {
   const message = messages[req.params.id];

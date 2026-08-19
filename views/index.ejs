@@ -18,21 +18,21 @@
         </header>
 
         <section class="message-list">
-            <% messages.forEach((message, index) => { %>
+            <% messages.forEach((messages, index) => { %>
 
                 <article class="message-card">
-                    <h2><%= message.user %></h2>
+                    <h2><%= messages.username %></h2>
 
                     <p class="message-text">
-                        <%= message.text %>
+                        <%= messages.message %>
                     </p>
 
                     <p class="message-date">
                         <strong>Posted:</strong>
-                        <%= message.added %>
+                        <%= messages.added %>
                     </p>
 
-                    <a href="/message/<%= index %>" class="btn secondary">
+                    <a href="/message/<%= messages.id %>" class="btn secondary">
                         Open Message
                     </a>
                 </article>
